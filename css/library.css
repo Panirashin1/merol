@@ -1,0 +1,19 @@
+/* Estilos mínimos para la app de biblioteca */
+:root{--gap:1rem}
+body{background:#f7f8fb}
+.card{border-radius:.6rem}
+.table thead th{white-space:nowrap}
+.table tbody td{vertical-align:middle}
+.small-muted{color:#6c757d}
+
+/* Formularios compactos */
+.form-label{font-weight:600}
+input[type="number"]{text-align:right}
+
+/* Estados de préstamo */
+.badge-vigente{background:#0d6efd}
+.badge-vencido{background:#dc3545}
+.badge-devuelto{background:#6c757d}
+.badge-suspendido{background:#fd7e14}
+
+footer{background:transparent}

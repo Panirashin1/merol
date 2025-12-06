@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biblioteca Escolar - Demo</title>
+  <link rel="stylesheet" href="assets/bootstrap-5.3.7/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/css/library.css" />
+ </head>
+ <body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+   <div class="container-fluid">
+    <a class="navbar-brand" href="#">Biblioteca Escolar</a>
+   </div>
+  </nav>
+
+  <main class="container py-4">
+   <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+     <button class="nav-link active" id="socios-tab" data-bs-toggle="tab" data-bs-target="#socios" type="button" role="tab">Socios</button>
+    </li>
+    <li class="nav-item" role="presentation">
+     <button class="nav-link" id="libros-tab" data-bs-toggle="tab" data-bs-target="#libros" type="button" role="tab">Libros</button>
+    </li>
+    <li class="nav-item" role="presentation">
+     <button class="nav-link" id="prestamos-tab" data-bs-toggle="tab" data-bs-target="#prestamos" type="button" role="tab">Préstamos</button>
+    </li>
+   </ul>
+
+   <div class="tab-content pt-3">
+    <!-- SOCIOS -->
+    <div class="tab-pane fade show active" id="socios" role="tabpanel" aria-labelledby="socios-tab">
+     <div class="row g-3">
+      <div class="col-lg-4">
+       <div class="card shadow-sm">
+        <div class="card-header">Alta de socio</div>
+        <div class="card-body">
+         <form id="formSocio" autocomplete="off">
+          <div class="mb-2">
+           <label class="form-label">DNI</label>
+           <input type="text" class="form-control" id="socioDni" required />
+          </div>
+          <div class="mb-2">
+           <label class="form-label">Nombre completo</label>
+           <input type="text" class="form-control" id="socioNombre" required />
+          </div>
+          <div class="mb-2">
+           <label class="form-label">Certificado alumno regular</label>
+           <select id="socioCert" class="form-select" required>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+           </select>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Registrar socio</button>
+         </form>
+        </div>
+       </div>
+      </div>
+      <div class="col-lg-8">
+       <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+         <span>Listado de socios</span>
+         <div class="small text-muted">Máx. 3 préstamos vigentes. Suspendidos no pueden pedir.</div>
+        </div>
+        <div class="card-body table-responsive">
+         <table class="table table-sm align-middle" id="tablaSocios">
+          <thead>
+           <tr>
+            <th>#Socio</th>
+            <th>DNI</th>
+            <th>Nombre</th>
+            <th>Vigentes</th>
+            <th>Suspensión</th>
+           </tr>
+          </thead>
+          <tbody></tbody>
+         </table>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <!-- LIBROS -->
+    <div class="tab-pane fade" id="libros" role="tabpanel" aria-labelledby="libros-tab">
+     <div class="row g-3">
+      <div class="col-lg-4">
+       <div class="card shadow-sm">
+        <div class="card-header">Alta de libro</div>
+        <div class="card-body">
+         <form id="formLibro" autocomplete="off">
+          <div class="mb-2">
+           <label class="form-label">Título</label>
+           <input type="text" class="form-control" id="libroTitulo" required />
+          </div>
+          <div class="mb-2">
+           <label class="form-label">Autor</label>
+           <input type="text" class="form-control" id="libroAutor" required />
+          </div>
+          <div class="mb-2">
+           <label class="form-label">ISBN</label>
+           <input type="text" class="form-control" id="libroIsbn" required />
+          </div>
+          <div class="row g-2 mb-2">
+           <div class="col">
+            <label class="form-label">Ejemplares en buen estado</label>
+            <input type="number" min="0" class="form-control" id="libroBuenos" value="1" required />
+           </div>
+           <div class="col">
+            <label class="form-label">Ejemplares deteriorados</label>
+            <input type="number" min="0" class="form-control" id="libroMalos" value="0" required />
+           </div>
+          </div>
+          <button class="btn btn-success w-100" type="submit">Registrar libro</button>
+         </form>
+        </div>
+       </div>
+      </div>
+      <div class="col-lg-8">
+       <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+         <span>Catálogo</span>
+         <div class="small text-muted">Solo se prestan ejemplares en buen estado.</div>
+        </div>
+        <div class="card-body table-responsive">
+         <table class="table table-sm align-middle" id="tablaLibros">
+          <thead>
+           <tr>
+            <th>ISBN</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Buenos</th>
+            <th>Deteriorados</th>
+            <th>Disponibles</th>
+           </tr>
+          </thead>
+          <tbody></tbody>
+         </table>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <!-- PRÉSTAMOS -->
+    <div class="tab-pane fade" id="prestamos" role="tabpanel" aria-labelledby="prestamos-tab">
+     <div class="row g-3">
+      <div class="col-lg-4">
+       <div class="card shadow-sm">
+        <div class="card-header">Nuevo préstamo</div>
+        <div class="card-body">
+         <form id="formPrestamo" autocomplete="off">
+          <div class="mb-2">
+           <label class="form-label">Socio</label>
+           <select class="form-select" id="prestamoSocio" required></select>
+          </div>
+          <div class="mb-2">
+           <label class="form-label">Libro</label>
+           <select class="form-select" id="prestamoLibro" required></select>
+          </div>
+          <div class="mb-2">
+           <label class="form-label">Días de préstamo</label>
+           <input type="number" min="1" max="60" value="7" class="form-control" id="prestamoDias" required />
+          </div>
+          <button class="btn btn-warning w-100" type="submit">Registrar préstamo</button>
+         </form>
+        </div>
+       </div>
+      </div>
+      <div class="col-lg-8">
+       <div class="card shadow-sm">
+        <div class="card-header">Préstamos</div>
+        <div class="card-body table-responsive">
+         <table class="table table-sm align-middle" id="tablaPrestamos">
+          <thead>
+           <tr>
+            <th>ID</th>
+            <th>Socio</th>
+            <th>Libro</th>
+            <th>Entrega</th>
+            <th>Vence</th>
+            <th>Estado</th>
+            <th>Acción</th>
+           </tr>
+          </thead>
+          <tbody></tbody>
+         </table>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+
+  <footer class="text-center text-muted small py-4">Hecho con HTML, CSS y JS (LocalStorage)</footer>
+
+  <script src="assets/bootstrap-5.3.7/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/library.js"></script>
+ </body>
+ </html>
